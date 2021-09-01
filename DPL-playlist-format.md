@@ -1,6 +1,6 @@
 # DPL playlist format
 
-Dynamic playlists are based on the former SQLPlayList format.<br>
+Dynamic playlists are based on the former SQLPlayList format. The following guide applies to built-in and custom dynamic playlists (user-provided and used directly in DPL) but not necessarily to those provided by other plugins.<br>
 * The **first** part contains **parameters** like the playlist name, playlist group or playlist parameters users can choose from before starting the playlist.<br>
 * The **second** part contains the actual **SQLite statement** LMS uses to fetch the tracks.
 
