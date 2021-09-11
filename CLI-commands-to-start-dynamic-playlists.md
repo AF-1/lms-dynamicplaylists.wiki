@@ -1,5 +1,3 @@
-# CLI commands / presets to start dynamic playlists
-
 ## DPL built-in and user-provided/custom dynamic playlists
 DPL offers a couple of CLI commands:<br>
 
