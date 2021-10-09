@@ -45,6 +45,8 @@ PlaylistCategory is an **optional** parameter.<br>
 
 If you want to create a **context menu** dynamic playlist (context menu for artist, album, genre, years or playlist) you have to add this line:<br>`-- PlaylistMenuListType:contextmenu`<br>Otherwise it will show up as a normal (stand-alone) dynamic playlist.<br>
 
+If you want to *add complete albums in album order* you have to add `-- PlaylistContentType:album`.
+
 And then there are **parameters requesting input from the user** that is used in the SQLite statement.<br>They are simply numbered: `-- PlaylistParameter1`, `-- PlaylistParameter2` and so on.<br>
 
 You can choose from predefined parameters or create a custom parameter:
@@ -68,6 +70,7 @@ DPL offers these auto-replaced parameters:
 * `'PlaylistPlayer'` => client MAC address
 * `'PlaylistCurrentVirtualLibraryForClient'` => if there's a virtual library enabled for the client other than the complete library
 * `'PlaylistVariousArtistsString'` => your (localized) string for *Various Artists* if you want to filter for that
+* `'PlaylistVariousArtistsID'` => contributor.id for *Various Artists* if you want to filter for that
 <br>
 
    You can set these on the DPL settings page:
@@ -78,6 +81,9 @@ DPL offers these auto-replaced parameters:
 * `'PlaylistPeriodRecentlyPlayed'` => time period for tracks to be considered recently played
 * `'PlaylistPeriodPlayedLongAgo'` => time period for tracks to be considered played long ago
 * `'PlaylistExcludedGenres'` => list of genres to exclude from results
+* `'PlaylistCompleteAlbums'` => can be use for conditional code executed if the 'add complete albums' setting is checked
+* `'PlaylistMinArtistTracks'` => ignore artists with less tracks 
+* `'PlaylistMinAlbumTracks'` => ignore albums with less tracks
 <br>
 
 **All parameters have to be wrapped in *single* quotes** as shown above.
