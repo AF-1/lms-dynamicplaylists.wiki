@@ -73,7 +73,7 @@ Their **main use is to enable or disable a secondary CustomSkip filter set** to 
 Important:<br>
 - Use the **complete file name (incl. file extension)**.
 - The **file name is case-sensitive**. Using the example above: CustomSkip would consider ***TEST**.cs.xml* and ***test**.cs.xml* two different filter sets.
-- The `PlaylistStopAction` parameter will disable the secondary CustomSkip filter set **as soon as Dynamic Playlists** stops (adding new songs). So if DPL can't find more tracks matching your search criteria it stops being '*active*' and disables the secondary filter on exiting. The remaining unplayed songs in your client playlist will no longer be filtered by the secondary CustomSkip filter set because DPL disabled it on exiting. If that happens a lot to you I recommend setting the *max. number of unplayed tracks* DPL adds to a low number so DPL doesn't stop and disable the secondary CS filter too soon.<br>
+- The `PlaylistStopAction` parameter will disable the secondary CustomSkip filter set **as soon as Dynamic Playlists stops** (adding new songs). So if DPL can't find more tracks matching your search criteria it stops being '*active*' and disables the secondary filter on exiting. The remaining unplayed songs in your client playlist will no longer be filtered by the secondary CustomSkip filter set because DPL disabled it on exiting. If that happens a lot to you I recommend setting the *max. number of unplayed tracks* DPL adds to a low number so DPL doesn't stop and disable the secondary CS filter too soon.<br>
 
 The ID starts with 1 and increases by 1 with each additional PlaylistAction parameter.<br>
 For more information on CustomSkip filters please visit the CustomSkip [**wiki**](https://github.com/AF-1/lms-customskip/wiki).
