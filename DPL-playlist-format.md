@@ -59,13 +59,29 @@ _Example:_ Custom dynamic playlists adding complete albums should use the `-- Pl
 You can always ask the user to choose a virtual library (see user input parameters below). But if you want a one-click custom dynamic playlist without user interaction and you know which virtual library to use already here's how to do it:<br>
 LMS virtual libraries have a _name_ (displayed in menus), a unique (configurable) _id_ and a 'realID' which is what LMS uses internally. Since realIDs can change across rescans it's safer to use the _name_ of the virtual library, even better the unique _ID_ (because unlike names it has to be unique).<br>Just use the `-- PlaylistVirtualLibraryID` or the `-- PlaylistVirtualLibraryName` followed by a number.<br>
 Using the dynamic playlist _example_ from above that would be `-- PlaylistVirtualLibraryID1:UCTI_FAMILY_LIBRARY`<br>or maybe `-- PlaylistVirtualLibraryName1:Family Christmas Songs`.<br>
-Then you can use `PlaylistVirtualLibraryID1` or `PlaylistVirtualLibraryName1` in your sqlite statement and DPL will replace these values with the virtual library's realID.
+Then you can use `PlaylistVirtualLibraryID1` or `PlaylistVirtualLibraryName1` in your sqlite statement and DPL will replace these values with the virtual library's realID. The ID/numbering starts with 1 and increases by 1 with each additional PlaylistVirtualLibrary parameter.
 
+**Action/CLI parameters**:<br>
+The `PlaylistStartAction` and `PlaylistStopAction` parameters allow you to execute a CLI command when a dynamic playlist is started or stopped.<br>
+Their **main use is to enable or disable a secondary CustomSkip filter set** to filter tracks at playtime. Choosing a Customkip filter set in the SQPlayList plugin does the exact same thing: add these 2 parameters.<br>
+
+*Example:*
+
+    -- PlaylistStartAction1:cli:customskip setsecondaryfilter TEST.cs.xml
+    -- PlaylistStopAction1:cli:customskip clearsecondaryfilter
+
+Important:<br>
+- Use the **complete file name (incl. file extension)**.
+- The **file name is case-sensitive**. Using the example above: CustomSkip would consider ***TEST**.cs.xml* and ***test**.cs.xml* two different filter sets.
+- The `PlaylistStopAction` parameter will disable the secondary CustomSkip filter set **as soon as Dynamic Playlists** stops (adding new songs). So if DPL can't find more tracks matching your search criteria it stops being '*active*' and disables the secondary filter on exiting. The remaining unplayed songs in your client playlist will no longer be filtered by the secondary CustomSkip filter set because DPL disabled it on exiting. If that happens a lot to you I recommend setting the *max. number of unplayed tracks* DPL adds to a low number so DPL doesn't stop and disable the secondary CS filter too soon.<br>
+
+The ID starts with 1 and increases by 1 with each additional PlaylistAction parameter.<br>
+For more information on CustomSkip filters please visit the CustomSkip [**wiki**](https://github.com/AF-1/lms-customskip/wiki).
 <br><br>
 
 ### User Input Parameters
 
-And then there are **parameters requesting input from the user** that is used in the SQLite statement.<br>They are simply numbered: `-- PlaylistParameter1`, `-- PlaylistParameter2` and so on.<br>
+And then there are **parameters requesting input from the user** that is used in the SQLite statement.<br>Their ID starts with 1 and increases by 1 with each additional PlaylistParameter: `-- PlaylistParameter1`, `-- PlaylistParameter2` and so on.<br>
 
 You can choose from predefined parameters or create a custom parameter:
 * **Predefined** parameters are available for *artist, album, genre, years, playlist, and virtuallibrary*.<br>They will present the user with a list of artists, albums, genres, years, playlists or virtual libraries to choose from. They follow the same pattern as this example for artist: `-- PlaylistParameter1:artist:Select artist:`.<br>
