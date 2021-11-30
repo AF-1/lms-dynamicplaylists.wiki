@@ -54,12 +54,14 @@ The `-- PlaylistLimitOption:unlimited` parameter tells DPL to add an 'unlimited'
 
 The sqlite statements of many (built-in) dynamic playlists use random sorting. Regardless, DPL additionally tries to increase randomness by shuffling tracks before adding them. If you want to use custom dynamic playlists and **disable extra shuffling** just add the `-- PlaylistTrackOrder:ordered` parameter.<br>
 _Example:_ Custom dynamic playlists adding complete albums should use the `-- PlaylistLimitOption:unlimited` and the `-- PlaylistTrackOrder:ordered` parameter.
+<br><br>
 
 **Virtual libraries**:<br>
-You can always ask the user to choose a virtual library (see user input parameters below). But if you want a one-click custom dynamic playlist without user interaction and you know which virtual library to use already here's how to do it:<br>
-LMS virtual libraries have a _name_ (displayed in menus), a unique (configurable) _id_ and a 'realID' which is what LMS uses internally. Since realIDs can change across rescans it's safer to use the _name_ of the virtual library, even better the unique _ID_ (because unlike names it has to be unique).<br>Just use the `-- PlaylistVirtualLibraryID` or the `-- PlaylistVirtualLibraryName` followed by a number.<br>
-Using the dynamic playlist _example_ from above that would be `-- PlaylistVirtualLibraryID1:UCTI_FAMILY_LIBRARY`<br>or maybe `-- PlaylistVirtualLibraryName1:Family Christmas Songs`.<br>
+You can always ask the user to choose a virtual library (see user input parameters below). But if you want a one-click custom dynamic playlist without user interaction and you know which virtual library to use already here's how to do it:<br><br>
+LMS virtual libraries have a _name_ (displayed in menus), a unique (configurable) _id_ and a 'realID' which is what LMS uses internally. Since realIDs can change across rescans it's safer to use the _name_ of the virtual library, even better the unique _ID_ (because unlike names it has to be unique).<br>Just use the `-- PlaylistVirtualLibraryID` or the `-- PlaylistVirtualLibraryName` followed by a number.<br><br>
+Using the dynamic playlist _example_ from above that would be `-- PlaylistVirtualLibraryID1:UCTI_FAMILY_LIBRARY`<br>or maybe `-- PlaylistVirtualLibraryName1:Family Christmas Songs`.<br><br>
 Then you can use `PlaylistVirtualLibraryID1` or `PlaylistVirtualLibraryName1` in your sqlite statement and DPL will replace these values with the virtual library's realID. The ID/numbering starts with 1 and increases by 1 with each additional PlaylistVirtualLibrary parameter.
+<br><br>
 
 **Action/CLI parameters**:<br>
 The `PlaylistStartAction` and `PlaylistStopAction` parameters allow you to execute a CLI command when a dynamic playlist is started or stopped.<br>
@@ -82,13 +84,19 @@ For more information on CustomSkip filters please visit the CustomSkip [**wiki**
 ### User Input Parameters
 
 And then there are **parameters requesting input from the user** that is used in the SQLite statement.<br>Their ID starts with 1 and increases by 1 with each additional PlaylistParameter: `-- PlaylistParameter1`, `-- PlaylistParameter2` and so on.<br>
+In other words: the `-- PlaylistParameter1` part asks the user for input which can then process in your SQLite statement using placeholders like 'PlaylistParameter1' (wrapped in single quotes).<br>
 
 You can choose from predefined parameters or create a custom parameter:
-* **Predefined** parameters are available for *artist, album, genre, years, playlist, and virtuallibrary*.<br>They will present the user with a list of artists, albums, genres, years, playlists or virtual libraries to choose from. They follow the same pattern as this example for artist: `-- PlaylistParameter1:artist:Select artist:`.<br>
+* **Predefined** parameters are available for *artist, album, genre, multiple genres, years, playlist, and virtuallibrary*.<br>They will present the user with a list of artists, albums, genres, years, playlists or virtual libraries to choose from. They follow the same pattern as this example for *artists*: `-- PlaylistParameter1:artist:Select artist:` or *multiple genres*: `-- PlaylistParameter1:multiplegenres:Select genres:`<br>
 * `list` parameter: the dynamic playlist example above shows another kind of parameter, the **list** parameter, that lets users choose from **custom list items** with **custom values**:<br>`-- PlaylistParameter1:list:Limit to PLAYED songs:0:all songs,1:unplayed songs,2:played songs`<br>
 * And finally you can create **your own custom parameter**, sort of a list parameter using SQLite query results. Requesting users to choose a decade is one example:<br>
 `-- PlaylistParameter1:customdecade:Select decade:select cast(((tracks.year/10)*10) as int),case when tracks.year>0 then cast(((tracks.year/10)*10) as int)||'s' else 'Unknown' end from tracks where tracks.audio=1 group by cast(((tracks.year/10)*10) as int) order by tracks.year desc`.<br>
 Custom parameters must **always** be prefixed with `custom` (**custom**decade in this example).<br> 
+* The `PlaylistPreselectedArtists` and `PlaylistPreselectedAlbums` are special cases. They don't request user input when you start your dynamic playlist. Instead you add artists/albums to a list (*preselecting* them from the context menu) while browsing your music library. When you start a dynamic playlist with these playlist parameters DPL will provide the necessary artist/album **IDs**. All you have to do is add one or two lines to your SQLite statement and DPL will take care of the rest. Here are examples for<br>preselected **artists**:<br>
+    `join contributor_track on
+        contributor_track.track=tracks.id and contributor_track.role in (1,4,5,6) and contributor_track.contributor in ('PlaylistPreselectedArtists')`<br>
+and preselected **albums**:<br>
+`tracks.album in ('PlaylistPreselectedAlbums')`<br>
 <br><br>
 
 ## SQLite statement
@@ -121,4 +129,4 @@ You can change the value of these parameters on the **DPL settings** page:
 
 **All parameters have to be wrapped in *single* quotes** as shown above.
 
-You can use the [dynamic playlists that come with the plugin](https://github.com/AF-1/lms-dynamicplaylists/tree/main/DynamicPlayList/Playlists) as a starting point for your own dynamic playlists.
+I highly recommend taking a look at the [dynamic playlists that come with the plugin](https://github.com/AF-1/lms-dynamicplaylists/tree/main/DynamicPlayList/Playlists). It's a good starting point for your own dynamic playlists and might save you some time.
