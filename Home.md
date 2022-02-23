@@ -4,11 +4,11 @@ Dynamic Playlists Wiki
 
 ## [DPL playlist format](https://github.com/AF-1/lms-dynamicplaylists/wiki/DPL-playlist-format)
 
-You can create your own custom dynamic playlists and use them directly in DPL without installing other plugins for that.<br>
+You can create your own custom dynamic playlists and use them directly in DPL without intermediary plugins.<br>
 
 This is a brief summary of the dynamic playlist *format* and the various *playlist parameters* you can use.
 <br><br><br>
 
 ## [CLI commands](https://github.com/AF-1/lms-dynamicplaylists/wiki/CLI-commands)
 
-A couple of notes on available CLI commands in other plugins or button presets.<br><br>
+A couple of notes on available CLI commands in other plugins and button presets.<br><br>
