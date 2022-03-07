@@ -119,8 +119,6 @@ You can change the value of these parameters on the **DPL settings** page:
 * `'PlaylistLimit'` => limit the max. number of tracks added to your playlist. **No limit** if you add the `-- PlaylistLimitOption:unlimited`.
 * `'PlaylistTrackMinDuration'` => minimum track length
 * `'PlaylistTopRatedMinRating'` => minimum rating for tracks to be considered top rated
-* `'PlaylistPeriodRecentlyAdded'` => time period for tracks to be considered recently added
-* `'PlaylistPeriodRecentlyPlayed'` => time period for tracks to be considered recently played
 * `'PlaylistPeriodPlayedLongAgo'` => time period for tracks to be considered played long ago
 * `'PlaylistExcludedGenres'` => list of genres to exclude from results
 * `'PlaylistMinArtistTracks'` => ignore artists with less tracks 
