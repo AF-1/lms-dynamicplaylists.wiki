@@ -127,4 +127,4 @@ You can change the value of these parameters on the **DPL settings** page:
 
 **All parameters have to be wrapped in *single* quotes** as shown above.
 
-I highly recommend taking a look at the [dynamic playlists that come with the plugin](https://github.com/AF-1/lms-dynamicplaylists/tree/main/DynamicPlayList/Playlists). It's a good starting point for your own dynamic playlists and might save you some time.
+I highly recommend taking a look at the [dynamic playlists that come with the plugin](https://github.com/AF-1/lms-dynamicplaylists/tree/main/DynamicPlaylists3/Playlists). It's a good starting point for your own dynamic playlists and might save you some time.
