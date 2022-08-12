@@ -1,6 +1,7 @@
-Dynamic playlists are based on the former SQLPlayList format. The following guide applies to built-in and custom dynamic playlists (user-provided and used directly in DPL) but not necessarily to those provided by other plugins.<br>
-* The **first** part contains **parameters**: *general* parameters like the playlist name, group or category and *user input* parameters that present users with some options to choose from before starting the playlist.<br>
-* The **second** part contains the actual **SQLite statement** LMS uses to fetch the tracks.
+Dynamic playlists are basically plain text files with a "<b>.sql</b>" file extension that contain your playlist definition. The format is very similar to the former SQLPlayList format. The following guide applies to built-in and custom dynamic playlists (user-provided and used directly in DPL) but not necessarily to those provided by other plugins.<br>
+* The **first** part of your playlist definition file contains **parameters**: *general* parameters like the playlist name, group or category and *user input* parameters that present users with some options to choose from before starting the playlist.<br>
+* The **second** part of your playlist definition file contains the actual **SQLite statement** LMS uses to fetch the tracks.
+* Remember to save your playlist definition file with a "<b>.sql</b>" file extension and to put them in the DPL's *folder for custom dynamic playlists* called **DPL-custom-lists**. Unless you've changed its location in DPL's settings, you'll find this folder in your LMS playlist folder.
 
 <br>
 Here's a simple dynamic playlist example:
