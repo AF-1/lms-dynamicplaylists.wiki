@@ -11,4 +11,4 @@ This is a brief summary of the dynamic playlist *format* and the various *playli
 
 ## [CLI commands](https://github.com/AF-1/lms-dynamicplaylists/wiki/CLI-commands)
 
-A couple of notes on available CLI commands in other plugins and button presets.<br><br>
+A couple of notes on available CLI commands and button presets.<br><br>
