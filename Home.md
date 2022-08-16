@@ -1,5 +1,5 @@
 Dynamic Playlists Wiki
-====
+
 <br>
 
 ## [DPL playlist format](https://github.com/AF-1/lms-dynamicplaylists/wiki/DPL-playlist-format)
