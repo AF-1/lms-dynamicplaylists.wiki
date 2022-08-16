@@ -1,4 +1,4 @@
-Dynamic Playlists Wiki
+# Dynamic Playlists Wiki
 
 <br>
 
