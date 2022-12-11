@@ -12,7 +12,7 @@ Here's a simple dynamic playlist example:
     -- PlaylistVirtualLibraryID1:UCTI_FAMILY_LIBRARY
     -- PlaylistParameter1:list:Limit to PLAYED songs:0:all songs,1:unplayed songs,2:played songs
 
-    select distinct tracks.url from tracks
+    select tracks.id, tracks.primary_artist from tracks
         join library_track on
             library_track.track = tracks.id and library_track.library = 'PlaylistVirtualLibraryID1'
         join comments on
@@ -20,17 +20,18 @@ Here's a simple dynamic playlist example:
         join tracks_persistent on
             tracks_persistent.urlmd5 = tracks.urlmd5
 	left join dynamicplaylist_history on
-            dynamicplaylist_history.id=tracks.id and dynamicplaylist_history.client='PlaylistPlayer'
+            dynamicplaylist_history.id = tracks.id and dynamicplaylist_history.client = 'PlaylistPlayer'
         where
-            audio=1
+            tracks.audio = 1
             and tracks.secs >= 'PlaylistTrackMinDuration'
             and dynamicplaylist_history.id is null
             and
                 case
-                    when 'PlaylistParameter1'=1 then (tracks_persistent.playCount = 0 or tracks_persistent.playCount is null)
-                    when 'PlaylistParameter1'=2 then tracks_persistent.playCount > 0
+                    when 'PlaylistParameter1' = 1 then ifnull(tracks_persistent.playCount, 0) = 0
+                    when 'PlaylistParameter1' = 2 then tracks_persistent.playCount > 0
                     else 1
                 end
+        group by tracks.id
         order by random()
         limit 'PlaylistLimit';
 
