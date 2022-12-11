@@ -11,11 +11,11 @@ DPL offers a couple of CLI commands:<br>
 
 The **`CLIENT_ID`** is your player's MAC address. It's listed on the LMS *Settings > **Player** > Basic Settings* page.<br>
 
-The **`DYNAMICPLAYLIST_ID`** is basically a **prefix** followed by the **filename** of the dynamic playlist (without the *.sql.xml* file extension).<br>
-*Built-in* dynamic playlists use the prefix **dpldefault_** and *user-provided/custom* dynamic playlists start with the **dplusercustom_** prefix.<br>As an alternative you could hover over the *Play* button next to a dynamic playlist in the DPL home menu (web UI) to show the link that contains the dynamicplaylist_id (usually in parameter *p3*).
+The **`DYNAMICPLAYLIST_ID`** is basically a **prefix** followed by the **filename** of the dynamic playlist (without the **sql** file extension).<br>
+*Built-in* dynamic playlists use the prefix `dpldefault_` and *user-provided/custom* dynamic playlists start with the `dplusercustom_` prefix.<br>As an alternative you could hover over the *Play* button next to a dynamic playlist in the DPL home menu (web UI) to show the link that contains the dynamicplaylist_id (usually in parameter *p3*).
 
 *Example 1*:<br>
-If you have a player with the MAC address 00:af:53:be:82:11 and a **custom** dynamic playlist with the filename "my_genre_mix_1.sql.xml" the CLI command to start this playlist would look like this:<br>
+If you have a player with the MAC address 00:af:53:be:82:11 and a **custom** dynamic playlist with the filename "my_genre_mix_1.sql" the CLI command to start this playlist would look like this:<br>
 
 `00:af:53:be:82:11 dynamicplaylist playlist play dplusercustom_my_genre_mix_1`<br><br>
 
