@@ -1,3 +1,5 @@
+If you need even more options and creative freedom than [**Dynamic Playlist Creator**](https://github.com/AF-1/lms-dynamicplaylistcreator) already provides, the following explanations should help you:<br>
+
 Dynamic playlists are basically plain text files with a "<b>.sql</b>" file extension that contain your playlist definition. The format is very similar to the former SQLPlayList format. The following guide applies to built-in and custom dynamic playlists (user-provided and used directly in DPL) but not necessarily to those provided by other plugins.<br>
 * The **first** part of your playlist definition file contains **parameters**: *general* parameters like the playlist name, group or category and *user input* parameters that present users with some options to choose from before starting the playlist.<br>
 * The **second** part of your playlist definition file contains the actual **SQLite statement** LMS uses to fetch the tracks.
