@@ -109,7 +109,14 @@ and preselected **albums**:<br>
 ## SQLite statement
 
 This is what LMS uses to fetch the tracks.<br>
-You can use 2 kinds of playlist parameters in your SQLite statement that DPL will replace with actual values:<br>
+Please note: DPL version **4** expects track **ids** (and a track's **primary artist** for balanced shuffling) while version **3** expected track **urls**:<br>
+
+version **4**: `select tracks.id, tracks.primary_artist from tracks`<br>
+
+version 3: `select tracks.url from tracks`<br><br>
+
+
+You can use 2 kinds of playlist parameter placeholders in your SQLite statement that DPL will replace with actual values:<br>
 * the **user input playlist parameters** mentioned above and
 * a set of playlist parameters that DPL will fill in automatically.
 <br><br>
