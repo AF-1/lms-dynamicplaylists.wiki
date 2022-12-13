@@ -1,6 +1,6 @@
 If you need even more options and creative freedom than [**Dynamic Playlist Creator**](https://github.com/AF-1/lms-dynamicplaylistcreator) already provides, the following explanations should help you:<br>
 
-Dynamic playlists are basically plain text files with a "<b>.sql</b>" file extension that contain your playlist definition. The format is very similar to the former SQLPlayList format. The following guide applies to built-in and custom dynamic playlists (user-provided and used directly in DPL) but not necessarily to those provided by other plugins.<br>
+Dynamic playlists are basically plain text files with a "<b>sql</b>" file extension that contain your playlist definition. The following guide applies to built-in and custom dynamic playlists (user-provided and used directly in DPL) but not necessarily to those provided by other plugins.<br>
 * The **first** part of your playlist definition file contains **parameters**: *general* parameters like the playlist name, group or category and *user input* parameters that present users with some options to choose from before starting the playlist.<br>
 * The **second** part of your playlist definition file contains the actual **SQLite statement** LMS uses to fetch the tracks.
 * Remember to save your playlist definition file with a "<b>.sql</b>" file extension and to put them in the DPL's *folder for custom dynamic playlists* called **DPL-custom-lists**. Unless you've changed its location in DPL's settings, you'll find this folder in your LMS playlist folder.
@@ -53,6 +53,9 @@ PlaylistGroups is an **optional** parameter.<br>
 PlaylistCategory is an **optional** parameter.<br>
 
 If you want to create a **context menu** dynamic playlist (context menu for artist, album, genre, years or playlist) you have to add this line:<br>`-- PlaylistMenuListType:contextmenu`<br>Otherwise it will show up as a normal (stand-alone) dynamic playlist.<br>
+
+`-- PlaylistUseCache: 1` is a **new** parameter in DPL version **4**. ⚠️ Use it **only** for dynamic playlists that you know can retrieve **all** tracks matching your search parameters in **one** initial database query.<br>DPL version 4 will load all tracks into the cache, thus eliminating the need for further database queries. Subsequent batches of new tracks for the active dynamic playlist will be retrieved from the cache only, and added to a client's playlist much faster as a result. Dynamic playlists that retrieve each batch of new tracks from a different, randomly chosen artist, album, genre, year, decade or static playlist are not suitable for cache use because not all tracks can be retrieved in one initial database query.<br>
+If you use it, don't order tracks in SQLite and don't limit the result set, i.e. don't use `order by random()` or `limit`.
 
 The `-- PlaylistLimitOption:unlimited` parameter tells DPL to add an 'unlimited' number of tracks to the playlist. To prevent faulty playlist definitions from adding complete libraries *unlimited* actually means max. 2000 tracks. 
 
