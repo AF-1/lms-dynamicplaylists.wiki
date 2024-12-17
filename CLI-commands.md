@@ -1,16 +1,16 @@
 ## DPL built-in and user-provided/custom dynamic playlists
 
-If you have disabled/hidden some dynamic playlists in the plugin settings, you can still access them via CLI commands.
+> Note: If you have disabled specific dynamic playlists in the DPL plugin settings, you can still access them via CLI commands.
 
-DPL offers a couple of CLI commands:<br>
+DPL offers a couple of [CLI commands](https://lyrion.org/reference/cli/using-the-cli/#jsonrpcjs):<br>
 
-* **`CLIENT_ID dynamicplaylist playlist play DYNAMICPLAYLIST_ID`**<br>will (re)**start** the dynamic playlist with the provided ID on your player (client).<br>
+* `play`<br>**`CLIENT_ID dynamicplaylist playlist play DYNAMICPLAYLIST_ID`**<br>will (re)**start** the dynamic playlist with the provided ID on your player (client).<br>
 
-* **`CLIENT_ID dynamicplaylist playlist add DYNAMICPLAYLIST_ID`**<br>will **only add** tracks from the dynamic playlist with the provided ID to your player (client).<br>
+* `add`<br>**`CLIENT_ID dynamicplaylist playlist add DYNAMICPLAYLIST_ID`**<br>will **only add** tracks from the dynamic playlist with the provided ID to your player (client).<br>
 
-* **`CLIENT_ID dynamicplaylist playlist continue DYNAMICPLAYLIST_ID`**<br>will **continue** the dynamic playlist with the provided ID on your player (client) at the current playlist position.<br>
+* `continue`<br>**`CLIENT_ID dynamicplaylist playlist continue DYNAMICPLAYLIST_ID`**<br>will **continue** the dynamic playlist with the provided ID on your player (client) at the current playlist position.<br>
 
-* **`CLIENT_ID dynamicplaylist playlist stop DYNAMICPLAYLIST_ID`**<br>will **stop adding tracks** from the dynamic playlist with the provided ID to your player (client). Though it's probably faster/easier to stop DPL by simply clearing the playlist on that player.<br>
+* `stop`<br>**`CLIENT_ID dynamicplaylist playlist stop DYNAMICPLAYLIST_ID`**<br>will **stop adding tracks** from the dynamic playlist with the provided ID to your player (client). Though it's probably faster/easier to stop DPL by simply clearing the playlist on that player.<br>
 
 The **`CLIENT_ID`** is your player's MAC address. It's listed on the LMS *Settings > **Player** > Basic Settings* page.<br>
 
