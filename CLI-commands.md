@@ -95,7 +95,7 @@ Let's say you want to play tracks from three genres with a minium track rating o
 
 Your command includes three LMS database genre IDs (158,163,171) for the first required parameter `dynamicplaylist_parameter_1` and the min. track rating value (30) for the second required parameter `dynamicplaylist_parameter_2`.<br>
 
-⚠️ **Please note:** user input requests for volatile parameters like **artist, album, genre, multiplegenres, playlist and multiplestaticplaylists** always use the LMS database IDs - which may change after a reacan. If you always use the same parameter values (e.g. the same genres), it's better to include the values (e.g. genre **names**) directly in the SQLite statement.
+⚠️ **Please note:** user input requests for volatile parameters like **artist, album, genre, multiplegenres, playlist and multiplestaticplaylists** always use the LMS database IDs - which may change after a rescan. If you always use the same parameter values (e.g. the same genres), it's better to include the values (e.g. genre **names**) directly in the SQLite statement.
 
 ❗️ If you don't include parameter values in your CLI command for dynamic playlists that require them, they won't start. You can temporarily raise the *debug* level of the Dynamic Playlists plugin to *Warn* or *Info* to get warnings in the server log if you wish so.
 <br><br>
