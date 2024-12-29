@@ -50,7 +50,7 @@ The **`DYNAMICPLAYLIST_ID`** is basically a `prefix` (for the **source** of the 
         ````
         Playlist url/path from the LMS database: file:///Users/af1/Music/LMS%20Playlists/Bookmarked%20Tracks.m3u
         SHA1 digest of the playlist url as a base64 encoded string: jor13XtXjcbmjwFHTwGGp8xPK1k
-        Your playlist id for CLI commands: dplstaticpl_jor13XtXjcbmjwFHTwGGp8xPK1k
+        Dynamic playlist id for CLI commands: dplstaticpl_jor13XtXjcbmjwFHTwGGp8xPK1k
         ````
 <br>
 
