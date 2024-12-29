@@ -54,7 +54,7 @@ The **`DYNAMICPLAYLIST_ID`** is basically a `prefix` (for the **source** of the 
         ````
 <br>
 
-> 💡 A simple way to determine the ID of your dynamic playlist:<br>If you move the mouse pointer over the `Play` button ▶️ next to a dynamic playlist in the home menu *Dynamic Playlists* (use Default Skin or Logic Teal) in your browser, you will see a link that contains the ‘dynamicplaylist_id’ (usually in the *p3* parameter).
+> 💡 A simple way to determine the ID of your dynamic playlist:<br>If you move the mouse pointer over the `Play` button ▶️ next to a dynamic playlist in *LMS home menu* > *Dynamic Playlists* (use Default skin or Logic Teal skin), you will see a link that contains the the **dynamic playlist id** (usually in the `p3` parameter).
 <br>
 
 *Example 1*:<br>
