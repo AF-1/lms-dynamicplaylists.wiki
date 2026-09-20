@@ -8,7 +8,7 @@ This page describes the dispatches that Dynamic Playlists 4 (DPL) offers to exte
 
 <br><br>
 
-## Providing playlists from other plugins](https://github.com/AF-1/lms-dynamicplaylists/wiki/Providing-playlists-from-other-plugins)
+## [Providing playlists from other plugins](https://github.com/AF-1/lms-dynamicplaylists/wiki/Providing-playlists-from-other-plugins)
 
 Explains how any other LMS plugin can supply its own dynamic playlists to Dynamic Playlists (DPL), so that they show up in the DPL menu and can be started and queued exactly like DPL's own built-in and custom playlists.
 
