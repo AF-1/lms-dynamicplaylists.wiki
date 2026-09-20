@@ -1,4 +1,4 @@
-> Note: If you have disabled specific dynamic playlists in the DPL plugin settings, you can still access them via CLI commands.
+> **For LMS plugins and scripts.** This page shows how other plugins (for example KidsPlay macros) and scripts start, add and stop dynamic playlists with the LMS CLI notation. Apps that need more (list dynamic playlists, look up parameter values, save favorites, transfer to another player) should use the [External API](External-API) instead.
 
 DPL offers a couple of [CLI commands](https://lyrion.org/reference/cli/using-the-cli/#jsonrpcjs):<br>
 
@@ -12,14 +12,9 @@ DPL offers a couple of [CLI commands](https://lyrion.org/reference/cli/using-the
     CLIENT_ID dynamicplaylist playlist add DYNAMICPLAYLIST_ID
     ````
 
-* **`CONTINUE`** will **continue** the dynamic playlist with the provided ID on your player (client) at the current playlist position.
-    ````
-    CLIENT_ID dynamicplaylist playlist continue DYNAMICPLAYLIST_ID
-    ````
-
 * `STOP` will **stop adding tracks** from the dynamic playlist with the provided ID to your player (client). Though it's probably faster/easier to stop DPL by simply clearing the playlist on that player.
     ````
-    CLIENT_ID dynamicplaylist playlist stop DYNAMICPLAYLIST_ID
+    CLIENT_ID dynamicplaylist playlist stop
     ````
 
 The **`CLIENT_ID`** is your player's MAC address. It's listed on the LMS *Settings > **Player** > Basic Settings* page.<br>
