@@ -4,7 +4,7 @@ Dynamic Playlists Wiki
 
 ## [External API](https://github.com/AF-1/lms-dynamicplaylists/wiki/External-API)
 
-Describes the dispatches that Dynamic Playlists 4 (DPL) offers to external apps through LMS JSON-RPC: list the available dynamic playlists, get values for their parameters, start, add, stop and save them, and move an active dynamic playlist to another player. To start or stop dynamic playlists from other LMS plugins or scripts, see [CLI commands for plugins and scripts](CLI-commands-for-plugins-and-scripts).
+Describes the dispatches that Dynamic Playlists 4 (DPL) offers to external apps through LMS JSON-RPC: list the available dynamic playlists, get values for their parameters, start, add, stop and save them, and move an active dynamic playlist to another player. To start or stop dynamic playlists from other LMS plugins or scripts, see [CLI commands for plugins and scripts](https://github.com/AF-1/lms-dynamicplaylists/wiki/CLI-commands-for-plugins-and-scripts).
 
 <br><br>
 
@@ -23,4 +23,4 @@ This is a brief summary of the dynamic playlist *format* and the various *playli
 
 ## [CLI commands for plugins and scripts](https://github.com/AF-1/lms-dynamicplaylists/wiki/CLI-commands)
 
-Shows how other plugins (for example KidsPlay macros) and scripts start, add and stop dynamic playlists with the LMS CLI notation. Apps that need more (list dynamic playlists, look up parameter values, save favorites, transfer to another player) should use the [External API](External-API) instead.
+Shows how other plugins (for example KidsPlay macros) and scripts start, add and stop dynamic playlists with the LMS CLI notation. Apps that need more (list dynamic playlists, look up parameter values, save favorites, transfer to another player) should use the [External API](https://github.com/AF-1/lms-dynamicplaylists/wiki/External-API) instead.
