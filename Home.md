@@ -21,6 +21,6 @@ If you need more options and creative freedom than [**Dynamic Playlist Creator**
 This is a brief summary of the dynamic playlist *format* and the various *playlist parameters* you can use.
 <br><br><br>
 
-## [CLI commands for plugins and scripts](https://github.com/AF-1/lms-dynamicplaylists/wiki/CLI-commands)
+## [CLI commands for plugins and scripts](https://github.com/AF-1/lms-dynamicplaylists/wiki/CLI-commands-for-plugins-and-scripts)
 
 Shows how other plugins (for example KidsPlay macros) and scripts start, add and stop dynamic playlists with the LMS CLI notation. Apps that need more (list dynamic playlists, look up parameter values, save favorites, transfer to another player) should use the [External API](https://github.com/AF-1/lms-dynamicplaylists/wiki/External-API) instead.
