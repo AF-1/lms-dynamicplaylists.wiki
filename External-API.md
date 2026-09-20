@@ -77,7 +77,7 @@ If a request fails (unknown player, unknown dynamic playlist ID, missing require
 
 ### Dynamic playlist IDs
 
-Every dynamic playlist has a string ID, for example `dpldefault_albums_001_random` (built-in), `dplccustom_<name>` (created with the Dynamic Playlist Creator plugin) or `dplstaticpl_<hash>` (saved static playlists). Use the IDs exactly as returned by [playlists](#playlists).
+Every dynamic playlist has a string ID, for example `dpldefault_albums_001_random` (built-in), `dplusercustom_<name>` (user-provided SQL files), `dplccustom_<name>` (created with the Dynamic Playlist Creator plugin) or `dplstaticpl_<hash>` (saved static playlists). Use the IDs exactly as returned by [playlists](#playlists).
 
 ### Parameters
 
