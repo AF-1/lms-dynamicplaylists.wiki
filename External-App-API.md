@@ -1,6 +1,3 @@
-
-# External App API
-
 This page describes the dispatches that Dynamic Playlists 4 (DPL) offers to external apps and plugins: list the available dynamic playlists, get values for their parameters, start, add, stop and save them, and move an active dynamic playlist to another player.
 
 **Requires DPL 4.7.0 or newer.**
