@@ -22,38 +22,19 @@ The **`CLIENT_ID`** is your player's MAC address. It's listed on the LMS *Settin
 
 ### Dynamic Playlist ID
 
-The **`DYNAMICPLAYLIST_ID`** is basically a `prefix` (for the **source** of the dynamic playlist) followed by a unique `identifier` for the dynamic playlist.<br>
+The **`DYNAMICPLAYLIST_ID`** is the unique ID of the dynamic playlist. You can look it up in the plugin settings:
 
-- **built-in** dynamic playlists (that come with the plugin):
-    - **prefix**: `dpldefault_`
-    - **identifier**: the lower-case **filename** of the dynamic playlist, with the **sql** file extension, spaces and certain special characters removed.
-<br>
+1. Open the settings of the **Dynamic Playlists** plugin in the LMS web interface and go to the **Playlists** page.
+2. Open the group that contains your dynamic playlist (for example *Songs*, *Albums* or *Static playlists*).
+3. Click the name of the dynamic playlist. Below it you will find the line **Dynamic playlist ID**.
 
-- **user-provided/custom** dynamic playlists (for manually created and added dynamic playlist sql files):
-    - **prefix**: `dplusercustom_`
-    - **identifier**: the lower-case **filename** of the dynamic playlist, with the **sql** file extension, spaces and certain special characters removed.
-<br>
+Another way: if you move the mouse pointer over the `Play` button ▶️ next to a dynamic playlist in *LMS home menu* > *Dynamic Playlists* (use Default skin or Logic Teal skin), you will see a link that contains the **dynamic playlist id** (usually in the `p3` parameter).
 
-- dynamic playlists created with the **Dynamic Playlist Creator** plugin:
-    - **prefix**: `dplccustom_`
-    - **identifier**: the lower-case **filename** of the dynamic playlist, with the **sql** file extension, spaces and certain special characters removed.
-<br>
-
-- **static** playlists:
-    - **prefix**: `dplstaticpl_`
-    - **identifier**: the SHA1 digest of the playlist url as a base64 encoded string.<br>*Example:*<br>
-        ````
-        Playlist url/path from the LMS database: file:///Users/af1/Music/LMS%20Playlists/Bookmarked%20Tracks.m3u
-        SHA1 digest of the playlist url as a base64 encoded string: jor13XtXjcbmjwFHTwGGp8xPK1k
-        Dynamic playlist id for CLI commands: dplstaticpl_jor13XtXjcbmjwFHTwGGp8xPK1k
-        ````
-<br>
-
-> 💡 A simple way to determine the ID of your dynamic playlist:<br>If you move the mouse pointer over the `Play` button ▶️ next to a dynamic playlist in *LMS home menu* > *Dynamic Playlists* (use Default skin or Logic Teal skin), you will see a link that contains the the **dynamic playlist id** (usually in the `p3` parameter).
+If your script can talk JSON-RPC, the `playlists` query of the [External API](External-API) returns the IDs of all available dynamic playlists.
 <br>
 
 *Example 1*:<br>
-If you have a player with the MAC address 00:af:53:be:82:11 and have created a **custom** dynamic playlist with the filename "my_genre_mix_1.sql" the CLI command to start this playlist would look like this:<br>
+If you have a player with the MAC address 00:af:53:be:82:11 and a custom dynamic playlist with the ID `dplusercustom_my_genre_mix_1` (see above), the CLI command to start this playlist would look like this:<br>
 
 `00:af:53:be:82:11 dynamicplaylist playlist play dplusercustom_my_genre_mix_1`<br><br>
 
