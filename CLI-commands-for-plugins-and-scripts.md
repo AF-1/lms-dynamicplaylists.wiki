@@ -20,15 +20,13 @@ DPL offers a couple of [CLI commands](https://lyrion.org/reference/cli/using-the
 The **`CLIENT_ID`** is your player's MAC address. It's listed on the LMS *Settings > **Player** > Basic Settings* page.<br>
 <br>
 
-### Dynamic Playlist ID
+## Dynamic playlist ID
 
 The **`DYNAMICPLAYLIST_ID`** is the unique ID of the dynamic playlist. You can look it up in the plugin settings:
 
 1. Open the settings of the **Dynamic Playlists** plugin in the LMS web interface and go to the **Playlists** page.
 2. Open the group that contains your dynamic playlist (for example *Songs*, *Albums* or *Static playlists*).
 3. Click the name of the dynamic playlist. Below it you will find the line **Dynamic playlist ID**.
-
-Another way: if you move the mouse pointer over the `Play` button ▶️ next to a dynamic playlist in *LMS home menu* > *Dynamic Playlists* (use Default skin or Logic Teal skin), you will see a link that contains the **dynamic playlist id** (usually in the `p3` parameter).
 
 If your script can talk JSON-RPC, the `playlists` query of the [External API](External-API) returns the IDs of all available dynamic playlists.
 <br>
@@ -63,7 +61,7 @@ Your dynamic playlist called *mycustomplaylistname* has 2 playlist parameters:
 -- PlaylistParameter2:list:Select min. rating Songs:0:unrated,10:0.5 stars,20:1 star,30:1.5 stars,40:2 stars,50:2.5 stars,60:3 stars,70:3.5 stars,80:4 stars,90:4.5 stars,100:5 stars
 ````
 
-Let's say you want to play tracks from three genres with a minium track rating of 1.5 stars on a player with the client ID 00:af:53:be:82:11.<br>Your CLI command would look like this:<br>
+Let's say you want to play tracks from three genres with a minimum track rating of 1.5 stars on a player with the client ID 00:af:53:be:82:11.<br>Your CLI command would look like this:<br>
 
 ````
 00:af:53:be:82:11 dynamicplaylist playlist play dplusercustom_mycustomplaylistname dynamicplaylist_parameter_1:158,163,171 dynamicplaylist_parameter_2:30
@@ -73,5 +71,5 @@ Your command includes three LMS database genre IDs (158,163,171) for the first r
 
 ⚠️ **Please note:** user input requests for volatile parameters like **artist, album, genre, multiplegenres, playlist and multiplestaticplaylists** always use the LMS database IDs - which may change after a rescan. If you always use the same parameter values (e.g. the same genres), it's better to include the values (e.g. genre **names**) directly in the SQLite statement.
 
-❗️ If you don't include parameter values in your CLI command for dynamic playlists that require them, they won't start: since DPL 4.7.0 the command fails and a warning is written to the server log (debug level *Warn* or higher). To look up valid parameter values, see `parametervalues` on the [External API](External-API) page.
+❗️ If you don't include parameter values in your CLI command for dynamic playlists that require them, they won't start: since DPL 4.7.0 the command fails and a warning is written to the server log (set the plugin's debug level to *Warn* or a more verbose level). To look up valid parameter values, see `parametervalues` on the [External API](External-API) page.
 <br><br>
