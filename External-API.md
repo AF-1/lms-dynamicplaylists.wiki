@@ -77,7 +77,7 @@ If a request fails (unknown player, unknown dynamic playlist ID, missing require
 
 ### Dynamic playlist IDs
 
-Every dynamic playlist has a string ID, for example `dpldefault_albums_001_random` (built-in), `dplccustom_...` (created with the Dynamic Playlist Creator plugin) or `dynamic playliststaticpl_...` (saved static playlists). Use the IDs exactly as returned by [playlists](#playlists).
+Every dynamic playlist has a string ID, for example `dpldefault_albums_001_random` (built-in), `dplccustom_<name>` (created with the Dynamic Playlist Creator plugin) or `dplstaticpl_<hash>` (saved static playlists). Use the IDs exactly as returned by [playlists](#playlists).
 
 ### Parameters
 
@@ -137,6 +137,10 @@ Result:
 
 `_isactive` is empty (an empty string or `null`) if no dynamic playlist is active. The field name starts with an underscore, this is an LMS convention.
 
+- A dynamic playlist becomes active with [playlist play](#playlist-play), if the first track search finds tracks.
+- `_isactive` is empty again after [playlist stop](#playlist-stop), or when the dynamic playlist stops itself because it finds no more matching tracks.
+- [playlist add](#playlist-add) never starts a dynamic playlist and never changes what `isactive` reports.
+
 <br>
 
 ### playlists
@@ -161,7 +165,7 @@ Result (example):
 {
     "count": 2,
     "offset": 0,
-    "volatileparamsdynamic playlistsaveenabled": 1,
+    "volatileparamsdplsaveenabled": 1,
     "playlists": {
         "dplccustom_example_by_genre": {
             "name": "Random songs by genre",
@@ -206,7 +210,7 @@ Result (example):
 | --- | --- |
 | `count` | total number of dynamic playlists (not the size of the current page) |
 | `offset` | the `<start>` value of this response |
-| `volatileparamsdynamic playlistsaveenabled` | `1` if dynamic playlists with volatile parameters may be saved as favorites, see [playlist savefavorite](#playlist-savefavorite) |
+| `volatileparamsdplsaveenabled` | `1` if dynamic playlists with volatile parameters may be saved as favorites, see [playlist savefavorite](#playlist-savefavorite) |
 | `playlists` | object with the dynamic playlist ID as key |
 | `name` | display name of the dynamic playlist (in the server language) |
 | `dynamicplaylistfavourite` | `1` if the dynamic playlist is marked as a favorite in the DPL settings (not an LMS favorite) |
@@ -221,7 +225,7 @@ Result (example):
 Notes:
 
 - `playlists` is an object. Sort the entries by `name` in your app. Paging follows the alphabetical order of the IDs.
-- Dpls that are disabled in the DPL settings, that only make sense in a context menu, or that depend on the DPL preselection lists are not part of this API and are not listed.
+- Dynamic playlists that are disabled in the DPL settings, that only make sense in a context menu, or that depend on the DPL preselection lists are not part of this API and are not listed.
 
 <br>
 
@@ -305,7 +309,7 @@ Adds tracks of a dynamic playlist to the end of the current player playlist with
 ["dynamicplaylist", "playlist", "add", "playlistid:dplccustom_example_by_genre", "dynamicplaylist_parameter_1:1414", "dynamicplaylist_parameter_2:0"]
 ```
 
-If the player playlist is empty, the tracks are added as a one-time list and the dynamic playlist does not stay active. Do not use `isactive` to check the result of `add`.
+`add` is a one-time action. It does not start a dynamic playlist and does not change what [isactive](#isactive) reports: a dynamic playlist that is running keeps running.
 
 <br>
 
@@ -339,7 +343,7 @@ Saves a dynamic playlist (with the given parameter values) as an LMS favorite.
 Result: an empty `result` object.
 
 - If the same favorite already exists, no duplicate is created and the request still succeeds.
-- If the dynamic playlist has volatile parameters (`hasvolatileparams` is `1`) and `volatileparamsdynamic playlistsaveenabled` is `0`, the request fails.
+- If the dynamic playlist has volatile parameters (`hasvolatileparams` is `1`) and `volatileparamsdplsaveenabled` is `0`, the request fails.
 
 <br>
 
@@ -380,7 +384,7 @@ The list contains all other players. Players that are synced are only listed if 
 | `showtargetplayerlist` | for step 1 | `1` returns the list of target players |
 | `targetplayerid` | for step 2 | player ID of the target player |
 
-Result of step 2: an empty `result` object (plus the ignorable menu fields). The target player is powered on if necessary and takes over the dynamic playlist and the playlist. If the source player was not playing, the target is paused. The dynamic playlist is stopped on the source player and its playlist is cleared.
+Result of step 2: an empty `result` object. The target player is powered on if necessary and takes over the dynamic playlist and the playlist. If the source player was not playing, the target is paused. The dynamic playlist is stopped on the source player and its playlist is cleared.
 
 A request with neither `showtargetplayerlist` nor `targetplayerid` fails.
 
@@ -404,7 +408,7 @@ No parameters. Result: an empty `result` object.
 2. The user picks a dynamic playlist. If it has no `parameters`, go to step 4.
 3. For each parameter in order (1, 2, 3 and so on): show the `values` from `playlists` for type `list`, otherwise call `parametervalues` and pass the values chosen so far as `dynamicplaylist_parameter_<n>`. For free-text types ask the user for the text.
 4. Call `playlist play` (or `playlist add`) with `playlistid` and all `dynamicplaylist_parameter_<n>` values.
-5. Call `isactive` to see whether the dynamic playlist is running. Use `playlist stop` to end it.
+5. After `play`, call `isactive` to see whether the dynamic playlist is running. Use `playlist stop` to end it.
 
 <br>
 
