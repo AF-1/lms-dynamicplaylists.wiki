@@ -83,7 +83,7 @@ Every dynamic playlist has a string ID, for example `dpldefault_albums_001_rando
 
 Some dynamic playlists need user input before they can start, for example a genre or a decade. `playlists` lists these parameters for every dynamic playlist, numbered `1`, `2`, `3` and so on. To start such a dynamic playlist you must send a value for **every** parameter as `dynamicplaylist_parameter_<number>:<value>`. There are no default values, and a request with missing parameter values fails.
 
-The server does not check whether a value is valid. A value that matches nothing usually ends with a dynamic playlist that finds no tracks and stops itself (see [Good to know](#5-good-to-know)).
+The server does not check whether a value is valid. A value that matches nothing usually makes the dynamic playlist find no tracks and stop itself (see [Good to know](#5-good-to-know)).
 
 ### Parameter types and value formats
 
@@ -105,11 +105,11 @@ Each parameter has a `type` that tells you which value to send and where to get 
 | `albumtitlecontains`, `tracktitlecontains` | free text (send it as typed) | none, `parametervalues` returns an empty array |
 | `customalbum`, `customartist`, `customdecade`, `customgenre`, `customplaylist`, `customyear` | the `id` exactly as returned | `parametervalues` only |
 
-For the core types (`album`, `artist`, `genre`, `year`, `playlist` and the multiple-selection types) the values are ordinary LMS database IDs. An app that already has them, for example from its own library browser or from the LMS queries `albums`, `artists`, `genres`, `years` and `playlists`, may send them directly without calling `parametervalues`. For `virtuallibrary` and all `custom*` types use `parametervalues`, because only DPL knows the correct values.
+For the core types (`album`, `artist`, `genre`, `year`, `playlist` and the multiple-selection types) the values are ordinary LMS database IDs. An app that already has them, for example from its own library browser or from the LMS queries `albums`, `artists`, `genres`, `years` and `playlists`, may send them directly without calling `parametervalues`. For `virtuallibrary` and all `custom*` types, use `parametervalues` because only DPL knows the correct values.
 
 ### Volatile parameter types
 
-The types `artist`, `album`, `genre`, `multiplegenres`, `playlist` and `multiplestaticplaylists` are marked as *volatile*: their values are database IDs that can change after a delete/wipe and rescan of the LMS library. A dynamic playlist with such parameters has `hasvolatileparams` set to `1` in `playlists`. Do not store these IDs permanently, ask again when needed.
+The types `artist`, `album`, `genre`, `multiplegenres`, `playlist` and `multiplestaticplaylists` are marked as *volatile*: their values are database IDs that can change after a delete/wipe and rescan of the LMS library. A dynamic playlist with such parameters has `hasvolatileparams` set to `1` in `playlists`. Do not store these IDs permanently; ask again when you need them.
 
 <br>
 
@@ -135,9 +135,9 @@ Result:
 }
 ```
 
-`_isactive` is empty (an empty string or `null`) if no dynamic playlist is active. The field name starts with an underscore, this is an LMS convention.
+`_isactive` is empty (an empty string or `null`) if no dynamic playlist is active. The field name starts with an underscore (an LMS convention).
 
-- A dynamic playlist becomes active with [playlist play](#playlist-play), if the first track search finds tracks.
+- A dynamic playlist becomes active with [playlist play](#playlist-play) if the first track search finds tracks.
 - `_isactive` is empty again after [playlist stop](#playlist-stop), or when the dynamic playlist stops itself because it finds no more matching tracks.
 - [playlist add](#playlist-add) never starts a dynamic playlist and never changes what `isactive` reports.
 
@@ -262,7 +262,7 @@ Result:
 }
 ```
 
-`values` is an **ordered array**, in the order that the dynamic playlist defines (for example alphabetical for genres, newest first for decades). Show the entries in this order. For free-text types the array is empty.
+`values` is an **ordered array**, in the order defined by the dynamic playlist (for example alphabetical for genres, newest first for decades). Show the entries in this order. For free-text types the array is empty.
 
 Dependent parameters: if a dynamic playlist has a `virtuallibrary` parameter, send the chosen library value while asking for the values of the following parameters. The values (for example genres, decades or years) are then limited to that library. The same mechanism lets `custom*` parameters depend on earlier ones. If the player itself has an active virtual library, it takes precedence over the library chosen in the dynamic playlist.
 
@@ -351,7 +351,7 @@ Result: an empty `result` object.
 
 Moves the active dynamic playlist, including the current player playlist, from one player to another. This takes two calls.
 
-**Step 1: get the possible target players.** Send it to the player that currently plays the dynamic playlist. `playlistid` is the ID that [isactive](#isactive) reports for this player.
+**Step 1: get the possible target players.** Send this request to the player that currently plays the dynamic playlist. `playlistid` is the ID that [isactive](#isactive) reports for this player.
 
 ```json
 ["dynamicplaylist", "transfer", "playlistid:dplccustom_example_random_songs", "showtargetplayerlist:1"]
@@ -384,7 +384,7 @@ The list contains all other players. Players that are synced are only listed if 
 | `showtargetplayerlist` | for step 1 | `1` returns the list of target players |
 | `targetplayerid` | for step 2 | player ID of the target player |
 
-Result of step 2: an empty `result` object. The target player is powered on if necessary and takes over the dynamic playlist and the playlist. If the source player was not playing, the target is paused. The dynamic playlist is stopped on the source player and its playlist is cleared.
+Result of step 2: an empty `result` object. The target player is powered on if necessary and takes over the dynamic playlist and the player playlist. If the source player was not playing, the target is paused. The dynamic playlist is stopped on the source player and its playlist is cleared.
 
 A request with neither `showtargetplayerlist` nor `targetplayerid` fails.
 
@@ -414,8 +414,8 @@ No parameters. Result: an empty `result` object.
 
 ## 5. Good to know
 
-- **A successful response is not proof of tracks.** `play` returns after the first track search. A dynamic playlist whose filters match nothing (for example because of strict minimum track duration or minimum album track settings in small or unusual libraries) stops itself. Check with `isactive` right after `play`. Later on, a dynamic playlist also stops when it runs out of matching tracks, so `isactive` can become empty again.
+- **A successful response does not prove that tracks were found.** `play` returns after the first track search. A dynamic playlist whose filters match nothing (for example because of strict minimum track duration or minimum album track settings in small or unusual libraries) stops itself. Check with `isactive` right after `play`. Later on, a dynamic playlist also stops when it runs out of matching tracks, so `isactive` can become empty again.
 - **Values are not validated.** The server passes your values to the dynamic playlist as they are. A value that does not exist simply matches no tracks.
-- **IDs can change.** Database IDs of volatile parameter types can change after a wipe and rescan of the library. Do not store them for a long time, and request fresh values instead.
+- **IDs can change.** Database IDs of volatile parameter types can change after a wipe and rescan of the library. Do not store them long-term; request fresh values instead.
 - **Order.** `parametervalues` and the `values` of `list` parameters are ordered arrays and must be shown in that order. `playlists` and `players` are objects, sort them yourself.
 - **Errors.** A failed request closes the HTTP connection without a JSON body. The reason is in the LMS server log.
