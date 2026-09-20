@@ -1,4 +1,4 @@
-> **For LMS plugins and scripts.** This page shows how other plugins (for example KidsPlay macros) and scripts start, add and stop dynamic playlists with the LMS CLI notation. Apps that need more (list dynamic playlists, look up parameter values, save favorites, transfer to another player) should use the [External API](External-API) instead.
+**For LMS plugins and scripts.** This page shows how other plugins (for example KidsPlay macros) and scripts start, add and stop dynamic playlists with the LMS CLI notation. Apps that need more (list dynamic playlists, look up parameter values, save favorites, transfer to another player) should use the [External API](External-API) instead.
 
 DPL offers a couple of [CLI commands](https://lyrion.org/reference/cli/using-the-cli/#jsonrpcjs):<br>
 
