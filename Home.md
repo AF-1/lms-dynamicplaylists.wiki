@@ -4,7 +4,7 @@ Dynamic Playlists Wiki
 
 ## [External API](https://github.com/AF-1/lms-dynamicplaylists/wiki/External-API)
 
-This page describes the dispatches that Dynamic Playlists 4 (DPL) offers to external apps through LMS JSON-RPC: list the available dynamic playlists, get values for their parameters, start, add, stop and save them, and move an active dynamic playlist to another player. To start or stop dynamic playlists from other LMS plugins or scripts, see [CLI commands for plugins and scripts](CLI-commands-for-plugins-and-scripts).
+Describes the dispatches that Dynamic Playlists 4 (DPL) offers to external apps through LMS JSON-RPC: list the available dynamic playlists, get values for their parameters, start, add, stop and save them, and move an active dynamic playlist to another player. To start or stop dynamic playlists from other LMS plugins or scripts, see [CLI commands for plugins and scripts](CLI-commands-for-plugins-and-scripts).
 
 <br><br>
 
