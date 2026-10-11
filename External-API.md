@@ -1,4 +1,4 @@
-This page describes the dispatches that Dynamic Playlists 4 (DPL) offers to external apps through LMS JSON-RPC: list the available dynamic playlists, get values for their parameters, start, add, stop and save them, and move an active dynamic playlist to another player. To start or stop dynamic playlists from other LMS plugins or scripts, see [CLI commands for plugins and scripts](CLI-commands-for-plugins-and-scripts).
+This page describes the dispatches that Dynamic Playlists 4 (DPL) offers to external apps and plugins: list the available dynamic playlists, get values for their parameters, start, add, stop and save them, get their tracks without playing them (for example for offline use), and move an active dynamic playlist to another player. To start or stop dynamic playlists from other LMS plugins or scripts, see [CLI commands for plugins and scripts](CLI-commands-for-plugins-and-scripts).
 
 **Requires DPL 4.7.0 or newer.**
 
@@ -12,6 +12,7 @@ This page describes the dispatches that Dynamic Playlists 4 (DPL) offers to exte
   - [parametervalues](#parametervalues)
   - [playlist play](#playlist-play)
   - [playlist add](#playlist-add)
+  - [playlist tracks](#playlist-tracks)
   - [playlist stop](#playlist-stop)
   - [playlist savefavorite](#playlist-savefavorite)
   - [transfer](#transfer)
@@ -313,6 +314,88 @@ Adds tracks of a dynamic playlist to the end of the current player playlist with
 
 <br>
 
+### playlist tracks
+
+Returns the tracks of a dynamic playlist **without playing or adding them**. The player's playlist is not touched, no dynamic playlist is started, [isactive](#isactive) is not affected and the DPL history of the player is not changed. This is meant for apps that handle the tracks themselves, for example to download them for offline use.
+
+**Requires DPL X.Y.Z or newer.**
+
+Request (dynamic playlist without parameters):
+
+```
+["dynamicplaylist", "playlist", "tracks", "playlistid:dplccustom_example_random_songs", "limit:50"]
+```
+
+Request (dynamic playlist with parameters and optional values):
+
+```
+["dynamicplaylist", "playlist", "tracks", "playlistid:dplccustom_example_by_genre", "dynamicplaylist_parameter_1:1414", "dynamicplaylist_parameter_2:0", "limit:50", "primaryartist:1", "excludetrackids:1203,1877,2045"]
+```
+
+| Parameter                       | Required                                                           | Meaning                                                                                  |
+| ------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| `playlistid`                    | yes                                                                | dynamic playlist ID                                                                      |
+| `limit`                         | yes                                                                | maximum number of tracks, a whole number from `1` to `5000`                              |
+| `dynamicplaylist_parameter_<n>` | for dynamic playlists with parameters, one for **every** parameter | value, see [Parameter types](#parameter-types-and-value-formats)                         |
+| `primaryartist`                 | no                                                                 | `1` adds the `primary_artist` to every track, see below                                  |
+| `excludetrackids`               | no                                                                 | comma-separated LMS track IDs that must not be returned, for example tracks the app already has |
+
+Result:
+
+```
+{
+    "count": 2,
+    "tracks": [
+        {
+            "id": "4512"
+        },
+        {
+            "id": "877"
+        }
+    ]
+}
+```
+
+Result with `primaryartist:1`:
+
+```
+{
+    "count": 2,
+    "tracks": [
+        {
+            "id": "4512",
+            "primary_artist": "387"
+        },
+        {
+            "id": "877",
+            "primary_artist": "12"
+        }
+    ]
+}
+```
+
+| Field                    | Meaning                                                                                                       |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `count`                  | number of returned tracks, can be lower than `limit`                                                          |
+| `tracks`                 | **ordered array**, see below for the order                                                                    |
+| `tracks[].id`            | LMS track ID                                                                                                  |
+| `tracks[].primary_artist` | only with `primaryartist:1`: LMS ID of the track's primary artist, `null` if there is none                    |
+
+`primary_artist` is optional because DPL can only take it from the search result of the dynamic playlist if that search provides it. Otherwise DPL has to look it up in the LMS database for every track, which costs time. Ask for it if your app needs it: LMS uses the primary artist for **balanced shuffling**, which distributes the tracks of each artist evenly along the list instead of shuffling purely at random. With the artist IDs your app can group the tracks the same way when it plays them in shuffled order.
+
+Which tracks you get:
+
+- DPL runs the same search as for [playlist play](#playlist-play), removes duplicates, shuffles the tracks according to the DPL shuffle setting (not for ordered dynamic playlists) and cuts the result to `limit`. The tracks are returned in this order. If your app plays them in random order, shuffle them again in the app.
+- You still need a player ID. The search uses the player's virtual library, and the built-in dynamic playlists skip tracks that DPL has already used for that player while a dynamic playlist is active on it. Use a player that is not running a dynamic playlist.
+- DPL does not remember what it returned. Two calls can return the same tracks. Send the IDs your app already has in `excludetrackids` to get new ones.
+- Start and stop actions of a dynamic playlist are not executed. DPL itself does not apply Custom Skip rules, so tracks that Custom Skip would skip during normal playback can be part of the result.
+- Track and artist IDs are LMS database IDs. Like the [volatile parameter types](#volatile-parameter-types) they can change after a wipe and rescan of the library.
+- The response is sent after the search has finished. Large values for `limit` can take a while.
+
+The request fails (see [Errors](#errors)) if the dynamic playlist ID is unknown, a parameter value is missing, `limit` is missing, not a whole number or outside `1` to `5000`, or the dynamic playlist definition contains an error.
+
+<br>
+
 ### playlist stop
 
 Stops the active dynamic playlist of the player. It adds no further tracks.
@@ -409,6 +492,7 @@ No parameters. Result: an empty `result` object.
 3. For each parameter in order (1, 2, 3 and so on): show the `values` from `playlists` for type `list`, otherwise call `parametervalues` and pass the values chosen so far as `dynamicplaylist_parameter_<n>`. For free-text types ask the user for the text.
 4. Call `playlist play` (or `playlist add`) with `playlistid` and all `dynamicplaylist_parameter_<n>` values.
 5. After `play`, call `isactive` to see whether the dynamic playlist is running. Use `playlist stop` to end it.
+6. Offline caching: instead of `playlist play` call [playlist tracks](#playlist-tracks) with the same `playlistid`, parameter values and a `limit`, and download the returned tracks. To get more tracks of the same dynamic playlist later, call it again and send the IDs you already have in `excludetrackids`.
 
 <br>
 
@@ -419,3 +503,4 @@ No parameters. Result: an empty `result` object.
 - **IDs can change.** Database IDs of volatile parameter types can change after a wipe and rescan of the library. Do not store them long-term; request fresh values instead.
 - **Order.** `parametervalues` and the `values` of `list` parameters are ordered arrays and must be shown in that order. `playlists` and `players` are objects, sort them yourself.
 - **Errors.** A failed request closes the HTTP connection without a JSON body. The reason is in the LMS server log.
+- **`playlist tracks` can return fewer tracks than `limit`.** DPL repeats the search up to 20 times. Dynamic playlists that find only a few tracks per search (for example one album at a time) or have only few matching tracks in the library return fewer tracks. `count` tells you how many you got.
