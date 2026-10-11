@@ -1,6 +1,6 @@
 This page describes the dispatches that Dynamic Playlists 4 (DPL) offers to external apps and plugins: list the available dynamic playlists, get values for their parameters, start, add, stop and save them, get their tracks without playing them (for example for offline use), and move an active dynamic playlist to another player. To start or stop dynamic playlists from other LMS plugins or scripts, see [CLI commands for plugins and scripts](CLI-commands-for-plugins-and-scripts).
 
-**Requires DPL 4.7.0 or newer.**
+**Requires DPL 4.7.2 or newer.**
 
 ## Contents
 
@@ -317,8 +317,6 @@ Adds tracks of a dynamic playlist to the end of the current player playlist with
 ### playlist tracks
 
 Returns the tracks of a dynamic playlist **without playing or adding them**. The player's playlist is not touched, no dynamic playlist is started, [isactive](#isactive) is not affected and the DPL history of the player is not changed. This is meant for apps that handle the tracks themselves, for example to download them for offline use.
-
-**Requires DPL X.Y.Z or newer.**
 
 Request (dynamic playlist without parameters):
 
