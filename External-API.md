@@ -362,11 +362,11 @@ Result with `primaryartist:1`:
     "tracks": [
         {
             "id": "4512",
-            "primary_artist": "387"
+            "primary_artist": 387
         },
         {
             "id": "877",
-            "primary_artist": "12"
+            "primary_artist": 12
         }
     ]
 }
