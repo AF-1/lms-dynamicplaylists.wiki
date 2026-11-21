@@ -1,5 +1,7 @@
 This page describes the dispatches that Dynamic Playlists 4 (DPL) offers to external apps and plugins: list the available dynamic playlists, get values for their parameters, start, add, stop and save them, get their tracks without playing them (for example for offline use), and move an active dynamic playlist to another player. To start or stop dynamic playlists from other LMS plugins or scripts, see [CLI commands for plugins and scripts](CLI-commands-for-plugins-and-scripts).
 
+See also: [all plugins with an external API](https://github.com/AF-1/sobras/wiki/External-API-Overview)
+
 **Requires DPL 4.7.2 or newer.**
 
 ## Contents
