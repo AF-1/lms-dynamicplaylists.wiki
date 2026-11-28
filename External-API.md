@@ -24,51 +24,7 @@ See also: [all plugins with an external API](https://github.com/AF-1/sobras/wiki
 
 ## 1. Basics
 
-### Transport: LMS JSON-RPC
-
-All dispatches are called through the LMS JSON-RPC interface (`slim.request`):
-
-```
-POST http://<lms-host>:9000/jsonrpc.js
-Content-Type: application/json
-```
-
-```json
-{
-    "id": 1,
-    "method": "slim.request",
-    "params": [
-        "aa:bb:cc:dd:ee:ff",
-        ["dynamicplaylist", "isactive"]
-    ]
-}
-```
-
-- The first element of `params` is the **player ID** (the player's MAC address as known by LMS). Every DPL request needs a player, including queries like `playlists`.
-- The second element is the request as an array: first `"dynamicplaylist"`, then the dispatch words, then parameters. Named parameters are strings of the form `"key:value"`. Values need no URL encoding.
-- If password protection is enabled in LMS, send HTTP Basic authentication as for any other LMS JSON-RPC call.
-
-LMS answers with the request data plus a `result` object. The examples below show only the `params[1]` array of the request and the `result` object of the response:
-
-```json
-{
-    "id": 1,
-    "method": "slim.request",
-    "params": [
-        "aa:bb:cc:dd:ee:ff",
-        ["dynamicplaylist", "isactive"]
-    ],
-    "result": {
-        "_isactive": "dpldefault_albums_001_random"
-    }
-}
-```
-
-The same call with curl:
-
-```bash
-curl -s -X POST http://lms.local:9000/jsonrpc.js -H "Content-Type: application/json" -d '{"id":1,"method":"slim.request","params":["aa:bb:cc:dd:ee:ff",["dynamicplaylist","isactive"]]}'
-```
+All dispatches are sent as `["dynamicplaylist", <dispatch words>, <parameters>]` with the player ID as the first `params` element. Every DPL request needs a player, including queries like `playlists`. Named parameters are strings of the form `"key:value"`. Values need no URL encoding. The examples below show only the request array and the `result` object.
 
 ### Errors
 
